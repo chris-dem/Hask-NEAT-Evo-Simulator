@@ -47,7 +47,7 @@ instance Monad Chain where
     ConsChain e r >>= m = m e Prelude.<> (r >>= m)
 
 newtype DenseNNAgent = DenseNNAgent (Chain Actionable)
-    deriving (Show)
+    deriving Show
 
 normalisedSigmoid :: (Ord a, Floating a) => a -> a
 normalisedSigmoid x

@@ -16,6 +16,7 @@ library
   exposed-modules:
       Evolution.ClassicalEvo.FixedNN
       Evolution.ClassicalEvo.MainEvo
+      Evolution.ClassicalEvo.SpeciationMethods.RoulleteSelection
       Models.ModelClass
   other-modules:
       Paths_app
@@ -75,6 +76,7 @@ test-suite spec
   other-modules:
       Evolution.ClassicalEvo.FixedNN
       Evolution.ClassicalEvo.MainEvo
+      Evolution.ClassicalEvo.SpeciationMethods.RoulleteSelection
       Models.ModelClass
       Paths_app
   hs-source-dirs:
