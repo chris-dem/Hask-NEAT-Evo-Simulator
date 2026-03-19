@@ -1,0 +1,53 @@
+name: app
+version: 0.1.0.0
+synopsis: "Sample miso app"
+category: Web
+
+dependencies:
+  - base
+  - mtl
+  - monad-loops
+  - vector
+  - hmatrix
+  - containers
+  - primitive
+  - mwc-random
+  - monad-logger
+  - random
+  - microlens
+  - microlens-th
+  - microlens-mtl
+  - MonadRandom
+
+# Hpack generates .cabal version automatically.
+library:
+  source-dirs: libs
+  language: GHC2024
+
+tests:
+  spec:
+      language: GHC2024
+      cpp-options: -DTest
+      main: Spec.hs
+      source-dirs:
+          - test
+          - libs
+      dependencies: 
+        - tasty
+        - tasty-hunit
+        - tasty-hedgehog
+        - hedgehog
+        - template-haskell
+
+executables:
+  app:
+    main: Main.hs
+    source-dirs: app
+    language: GHC2024
+    ghc-options: -threaded
+    dependencies:
+      - app
+      - aeson
+      - bytestring
+      - gloss
+

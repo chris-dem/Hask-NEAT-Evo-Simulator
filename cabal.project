@@ -1,0 +1,4 @@
+packages: .
+package hmatrix
+  extra-lib-dirs: /opt/homebrew/opt/openblas/lib
+  extra-include-dirs: /opt/homebrew/opt/openblas/include

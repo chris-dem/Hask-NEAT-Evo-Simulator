@@ -1,0 +1,104 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.39.0.
+--
+-- see: https://github.com/sol/hpack
+
+name:           app
+version:        0.1.0.0
+synopsis:       Sample miso app
+category:       Web
+license:        BSD3
+license-file:   LICENSE
+build-type:     Simple
+
+library
+  exposed-modules:
+      Evolution.ClassicalEvo.FixedNN
+      Evolution.ClassicalEvo.MainEvo
+      Models.ModelClass
+  other-modules:
+      Paths_app
+  hs-source-dirs:
+      libs
+  build-depends:
+      MonadRandom
+    , base
+    , containers
+    , hmatrix
+    , microlens
+    , microlens-mtl
+    , microlens-th
+    , monad-logger
+    , monad-loops
+    , mtl
+    , mwc-random
+    , primitive
+    , random
+    , vector
+  default-language: GHC2024
+
+executable app
+  main-is: Main.hs
+  other-modules:
+      Boid
+      Config
+      StateMgm
+      Paths_app
+  hs-source-dirs:
+      app
+  ghc-options: -threaded
+  build-depends:
+      MonadRandom
+    , aeson
+    , app
+    , base
+    , bytestring
+    , containers
+    , gloss
+    , hmatrix
+    , microlens
+    , microlens-mtl
+    , microlens-th
+    , monad-logger
+    , monad-loops
+    , mtl
+    , mwc-random
+    , primitive
+    , random
+    , vector
+  default-language: GHC2024
+
+test-suite spec
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      Evolution.ClassicalEvo.FixedNN
+      Evolution.ClassicalEvo.MainEvo
+      Models.ModelClass
+      Paths_app
+  hs-source-dirs:
+      test
+      libs
+  cpp-options: -DTest
+  build-depends:
+      MonadRandom
+    , base
+    , containers
+    , hedgehog
+    , hmatrix
+    , microlens
+    , microlens-mtl
+    , microlens-th
+    , monad-logger
+    , monad-loops
+    , mtl
+    , mwc-random
+    , primitive
+    , random
+    , tasty
+    , tasty-hedgehog
+    , tasty-hunit
+    , template-haskell
+    , vector
+  default-language: GHC2024
